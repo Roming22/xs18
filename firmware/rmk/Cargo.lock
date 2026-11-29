@@ -3100,6 +3100,7 @@ dependencies = [
  "panic-probe",
  "portable-atomic",
  "rmk",
+ "smart-leds",
  "xz2",
 ]
 

@@ -20,6 +20,26 @@ row2col = true
 # Instant press; default counter debounce drops short Choc taps.
 debouncer = "fast"
 
+# XIAO RP2040 onboard LEDs (active-low R/G/B user LED; WS2812 NeoPixel).
+# https://wiki.seeedstudio.com/XIAO-RP2040/
+[light]
+capslock = { pin = "PIN_25", low_active = true } # user LED blue
+
+[[output]]
+pin = "PIN_17" # user LED red off
+initial_state_active = false
+low_active = true
+
+[[output]]
+pin = "PIN_16" # user LED green off
+initial_state_active = false
+low_active = true
+
+[[output]]
+pin = "PIN_11" # NeoPixel power enable
+initial_state_active = true
+low_active = false
+
 # rows: 0=L top, 1=L home, 2=R top, 3=R home, 4=thumbs
 # cols: L pinky/ring/middle/index; R index/middle/ring/pinky
 # L/R drive unilateral_tap. Thumbs are bilateral (`*`) so a same-hand
