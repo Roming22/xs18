@@ -14,9 +14,9 @@ Then I found Ben's videos on compact keyboards. No hand movement, almost no fing
 
 ### What's the logic behind the keymap?
 
-- Home row first, then top row, pinkies last.
+- Home row first, then top row, then pinkies, then 2-finger combos, then layers where the same order of priority loosely applies.
 - Most-used letters: single short press.
-- Less-used letters: combos.
+- Less-used letters: combos (eg `S+A` → `F`, `S+E` → `B`).
 - Clipboard cluster: `C` in the middle for Copy; `X` combo left for Cut (caret moves back); `V` combo right for Paste (caret moves forward); `Z` as a bridge combo for Undo.
 - `U` and `Y` count as vowels, so they are combos of the home-row vowels.
 - Hold top-row keys for Shift, Alt, and Control.
@@ -37,7 +37,7 @@ Yes. I've used some version of the 18-key keymap on a slightly larger board stri
 
 ## Credits
 
-- [Ben Vallack](https://www.youtube.com/@BenVallack) for the original idea.
-- [Will Puckett](https://github.com/willpuckett/sessile-template) for the Sessile used as a proof of concept.
+- [Ben Vallack](https://github.com/benvallack) for the original idea: [Building the ultimate portable keyboard ](https://www.youtube.com/watch?v=c18vkHG_7tY) (10 min. 2023-01-12).
+- [Will Puckett](https://github.com/willpuckett) for the [Sessile](https://github.com/willpuckett/sessile-template) used as a proof of concept.
 - [Ergogen](https://ergogen.xyz) for the PCB layout.
 - [RMK](https://rmk.rs) for the firmware.
