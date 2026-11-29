@@ -62,6 +62,21 @@ init() {
     cd "$PROJECT_DIR"
 }
 
+in_container() {
+    [ -f /.dockerenv ] || [ -f /run/.containerenv ]
+}
+
+run_in_container() {
+    local image=xs18-dev
+    docker build -t "$image" -f "$PROJECT_DIR/.devcontainer/Dockerfile" "$PROJECT_DIR"
+    exec docker run --rm \
+        --user=root \
+        -v "$PROJECT_DIR:/workspace:Z" \
+        -w /workspace \
+        "$image" \
+        /workspace/bin/build "$@"
+}
+
 action() {
     for COMMAND in "${COMMANDS[@]}"; do
         CMD="$SCRIPT_DIR/$COMMAND.sh"
@@ -77,6 +92,9 @@ action() {
 main() {
     parse_args "$@"
     init
+    if ! in_container; then
+        run_in_container "$@"
+    fi
     action
 }
 

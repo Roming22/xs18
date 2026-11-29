@@ -1,0 +1,308 @@
+[keyboard]
+name = "xs18"
+product_name = "xs18"
+vendor_id = 0x1209
+product_id = 0x0018
+manufacturer = "Roming22"
+chip = "rp2040"
+
+[host]
+# Vial unlock: hold HRM Ctrl/Shift keys (LCtrl, LShift, RShift, RCtrl) = D, R, N, L
+unlock_keys = [[0, 1], [0, 3], [2, 0], [2, 2]]
+
+[matrix]
+# Electrical matrix from board/ergogen (GPIO numbers).
+# KiCad net "P5" is XIAO D10 = GPIO3 (pinout P3), so it is PIN_3 here.
+# UMP1NTR: pad2 = common anode on the row → row2col (RMK default is col2row).
+row_pins = ["PIN_29", "PIN_6", "PIN_3", "PIN_4", "PIN_28"]
+col_pins = ["PIN_0", "PIN_7", "PIN_2", "PIN_1"]
+row2col = true
+# Instant press; default counter debounce drops short Choc taps.
+debouncer = "fast"
+
+# rows: 0=L top, 1=L home, 2=R top, 3=R home, 4=thumbs
+# cols: L pinky/ring/middle/index; R index/middle/ring/pinky
+# L/R drive unilateral_tap. Thumbs are bilateral (`*`) so a same-hand
+# home-row mod still holds when a thumb key is pressed.
+# Ported from sessile roming22/xs18: top pinkies are No (18 active keys).
+[layout]
+rows = 5
+cols = 4
+map = """
+(0,0,L) (0,1,L) (0,2,L) (0,3,L)    (2,0,R) (2,1,R) (2,2,R) (2,3,R)
+(1,0,L) (1,1,L) (1,2,L) (1,3,L)    (3,0,R) (3,1,R) (3,2,R) (3,3,R)
+                (4,0,*) (4,1,*)    (4,2,*) (4,3,*)
+"""
+
+[aliases]
+# Alpha home-row mods (HRM) and layer-taps (HP)
+hrm_d = "MT(D, LCtrl, HRM)"
+hrm_c = "MT(C, LAlt, HRM)"
+hrm_r = "MT(R, LShift, HRM)"
+hrm_n = "MT(N, RShift, HRM)"
+hrm_h = "MT(H, RAlt, HRM)"
+hrm_l = "MT(L, RCtrl, HRM)"
+lt_p = "LT(shortcut, P, HP)"
+lt_s = "LT(system, S, HP)"
+lt_t = "LT(system, T, HP)"
+lt_g = "LT(shortcut, G, HP)"
+lt_space = "LT(fn_num, Space, HP)"
+lt_enter = "LT(symbol, Enter, HP)"
+# Fn/num and system home-row mods (HP so chords resolve on press)
+hp_f1 = "MT(F1, LCtrl, HP)"
+hp_f2 = "MT(F2, LAlt, HP)"
+hp_f3 = "MT(F3, LShift, HP)"
+hp_7 = "MT(7, RShift, HP)"
+hp_8 = "MT(8, RAlt, HP)"
+hp_9 = "MT(9, RCtrl, HP)"
+hp_esc = "MT(Escape, LCtrl, HP)"
+hp_pgup = "MT(PageUp, LAlt, HP)"
+hp_pscr = "MT(PrintScreen, LShift, HP)"
+# Symbol morphs. @under/@pipe are TD workarounds (underscore / pipe).
+hp_grave = "MT(Grave, LCtrl, HP)"
+hp_bslh = "MT(Backslash, LAlt, HP)"
+under = "TD(0)"
+pipe = "TD(1)"
+hp_minus = "MT(Minus, RShift, HP)"
+hp_slash = "MT(Slash, RAlt, HP)"
+hp_equal = "MT(Equal, RCtrl, HP)"
+at = "SHIFTED(2)"
+hash = "SHIFTED(3)"
+dollar = "SHIFTED(4)"
+amp = "SHIFTED(7)"
+dot_colon = "Dot"
+
+[keymap]
+layers = 6
+
+[[keymap.layer]]
+name = "alpha"
+keys = """
+No           @hrm_d       @hrm_c       @hrm_r        @hrm_n        @hrm_h       @hrm_l       No
+@lt_p        @lt_s        A            E             I             O            @lt_t        @lt_g
+                          @lt_space    Tab           LGui          @lt_enter
+"""
+
+[[keymap.layer]]
+name = "fn_num"
+keys = """
+No           @hp_f1       @hp_f2       @hp_f3        @hp_7         @hp_8        @hp_9        No
+No           F10          F11          F12           0             1            2            Dot
+                          __           __            __            __
+"""
+
+[[keymap.layer]]
+name = "symbol"
+keys = """
+No           @hp_grave    @hp_bslh     @under        @hp_minus     @hp_slash    @hp_equal    No
+@at          @hash        @dollar      @amp          @dot_colon    Comma        Quote        No
+                          __           __            __            __
+"""
+
+[[keymap.layer]]
+name = "system"
+keys = """
+No           @hp_esc      @hp_pgup     @hp_pscr      Backspace     Up           Delete       No
+No           Home         PageDown     End           Left          Down         Right        No
+                          __           __            __            __
+"""
+
+[[keymap.layer]]
+name = "shortcut"
+keys = """
+No           TH(MediaPrevTrack, MediaRewind) MediaPlayPause TH(MediaNextTrack, MediaFastForward) WM(Left, LGui | LShift) WM(PageUp, LGui) WM(Right, LGui | LShift) No
+No           AudioVolDown AudioMute    AudioVolUp    WM(Left, LGui) WM(PageDown, LGui) WM(Right, LGui) WM(F10, LAlt)
+                          __           __            __            __
+"""
+
+[[keymap.layer]]
+name = "gaming"
+keys = """
+No           Q            W            E             Z             C            V            No
+LShift       A            S            D             B             G            N            Escape
+                          Space        Tab           Backspace     Enter
+"""
+
+[storage]
+clear_storage = true
+
+[behavior.morse]
+# Flow tap stays off globally: a global setting would tap LT thumbs
+# (Space / Enter) during fast typing. HRM enables it per-profile below.
+prior_idle_time = "50ms"
+unilateral_tap = false
+permissive_hold = true
+hold_timeout = "40ms"
+gap_timeout = "150ms"
+morses = [
+    # TD(0): ZMK mt_under — tap underscore, hold LShift
+    { tap = "SHIFTED(Minus)", hold = "LShift", profile = "HP" },
+    # TD(1): shifted mt_under — tap pipe, hold LShift
+    { tap = "SHIFTED(Backslash)", hold = "LShift", profile = "HP" },
+]
+
+[behavior.morse.profiles]
+HRM = { enable_flow_tap = true, unilateral_tap = true, permissive_hold = true, hold_timeout = "150ms", gap_timeout = "0ms" }
+# ZMK &lt default flavor = "hold-preferred"
+HP = { enable_flow_tap = false, unilateral_tap = true, hold_timeout = "150ms", gap_timeout = "0ms" }
+
+[behavior.fork]
+# Unshifted morph taps use MT(plain_key, mod); shifted morphs keep the triggering
+# Shift. Triggers must match the token after alias expansion.
+forks = [
+    # ZMK backslash / caret (mt_bslh)
+    { trigger = "MT(Backslash, LAlt, HP)", negative_output = "MT(Backslash, LAlt, HP)", positive_output = "MT(6, LAlt, HP)", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
+    # ZMK underscore / pipe (mt_under, via TD(0) / TD(1))
+    { trigger = "TD(0)", negative_output = "TD(0)", positive_output = "TD(1)", match_any = "LShift|RShift" },
+    # ZMK minus / plus (mt_minus)
+    { trigger = "MT(Minus, RShift, HP)", negative_output = "MT(Minus, RShift, HP)", positive_output = "MT(Equal, RShift, HP)", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
+    # ZMK slash / asterisk (mt_slsh)
+    { trigger = "MT(Slash, RAlt, HP)", negative_output = "MT(Slash, RAlt, HP)", positive_output = "MT(8, RAlt, HP)", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
+    # ZMK equal / percent (mt_equal)
+    { trigger = "MT(Equal, RCtrl, HP)", negative_output = "MT(Equal, RCtrl, HP)", positive_output = "MT(5, RCtrl, HP)", match_any = "LShift|RShift", kept_modifiers = "LShift|RShift" },
+    # Shift+' → " even when home-row shift is still resolving
+    { trigger = "Quote", negative_output = "Quote", positive_output = "SHIFTED(Quote)", match_any = "LShift|RShift" },
+    # ZMK dollar / exclamation
+    { trigger = "SHIFTED(4)", negative_output = "SHIFTED(4)", positive_output = "SHIFTED(1)", match_any = "LShift|RShift" },
+    # ZMK ampersand / question
+    { trigger = "SHIFTED(7)", negative_output = "SHIFTED(7)", positive_output = "SHIFTED(Slash)", match_any = "LShift|RShift" },
+    # ZMK dot / colon (global until fork layers= filter lands in a release)
+    { trigger = "Dot", negative_output = "Dot", positive_output = "SHIFTED(Semicolon)", match_any = "LShift|RShift" },
+    # ZMK comma / semicolon
+    { trigger = "Comma", negative_output = "Comma", positive_output = "Semicolon", match_any = "LShift|RShift" },
+]
+
+[behavior.combo]
+# 150ms so an HRM mod pressed just before a 2-key combo is still WaitingCombo
+# when the chord completes (50ms expired mid-chord and dumped the combo keys).
+timeout = "150ms"
+combos = [
+    # Alpha — actions match expanded @hrm_* / @lt_* (LT names → layer numbers)
+    { actions = ["MT(R, LShift, HRM)", "MT(N, RShift, HRM)"], output = "CapsLock", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "MT(D, LCtrl, HRM)"], output = "X", layer = 0 },
+    { actions = ["MT(D, LCtrl, HRM)", "MT(R, LShift, HRM)"], output = "Z", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "MT(R, LShift, HRM)"], output = "V", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "MT(H, RAlt, HRM)"], output = "K", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "MT(L, RCtrl, HRM)"], output = "J", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "MT(L, RCtrl, HRM)"], output = "Q", layer = 0 },
+    { actions = ["LT(3, S, HP)", "A"], output = "F", layer = 0 },
+    { actions = ["LT(3, S, HP)", "E"], output = "B", layer = 0 },
+    { actions = ["A", "E"], output = "U", layer = 0 },
+    { actions = ["I", "O"], output = "Y", layer = 0 },
+    { actions = ["I", "LT(3, T, HP)"], output = "W", layer = 0 },
+    { actions = ["O", "LT(3, T, HP)"], output = "M", layer = 0 },
+    { actions = ["LT(4, P, HP)", "LT(4, G, HP)"], output = "TO(5)", layer = 0 },
+
+    # Alpha + HRM mod: Shift/Alt/Ctrl still WaitingCombo when the 2-key chord
+    # lands, so longest-match 3-key combos apply the modifier to the output.
+    # Skip mods that are already in the 2-key combo (same physical key).
+    # X (C+D)
+    { actions = ["MT(R, LShift, HRM)", "MT(C, LAlt, HRM)", "MT(D, LCtrl, HRM)"], output = "WM(X, LShift)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "MT(C, LAlt, HRM)", "MT(D, LCtrl, HRM)"], output = "WM(X, RShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "MT(C, LAlt, HRM)", "MT(D, LCtrl, HRM)"], output = "WM(X, RAlt)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "MT(C, LAlt, HRM)", "MT(D, LCtrl, HRM)"], output = "WM(X, RCtrl)", layer = 0 },
+    # Z (D+R)
+    { actions = ["MT(C, LAlt, HRM)", "MT(D, LCtrl, HRM)", "MT(R, LShift, HRM)"], output = "WM(Z, LAlt)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "MT(D, LCtrl, HRM)", "MT(R, LShift, HRM)"], output = "WM(Z, RShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "MT(D, LCtrl, HRM)", "MT(R, LShift, HRM)"], output = "WM(Z, RAlt)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "MT(D, LCtrl, HRM)", "MT(R, LShift, HRM)"], output = "WM(Z, RCtrl)", layer = 0 },
+    # V (C+R)
+    { actions = ["MT(D, LCtrl, HRM)", "MT(C, LAlt, HRM)", "MT(R, LShift, HRM)"], output = "WM(V, LCtrl)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "MT(C, LAlt, HRM)", "MT(R, LShift, HRM)"], output = "WM(V, RShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "MT(C, LAlt, HRM)", "MT(R, LShift, HRM)"], output = "WM(V, RAlt)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "MT(C, LAlt, HRM)", "MT(R, LShift, HRM)"], output = "WM(V, RCtrl)", layer = 0 },
+    # K (N+H)
+    { actions = ["MT(D, LCtrl, HRM)", "MT(N, RShift, HRM)", "MT(H, RAlt, HRM)"], output = "WM(K, LCtrl)", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "MT(N, RShift, HRM)", "MT(H, RAlt, HRM)"], output = "WM(K, LAlt)", layer = 0 },
+    { actions = ["MT(R, LShift, HRM)", "MT(N, RShift, HRM)", "MT(H, RAlt, HRM)"], output = "WM(K, LShift)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "MT(N, RShift, HRM)", "MT(H, RAlt, HRM)"], output = "WM(K, RCtrl)", layer = 0 },
+    # J (N+L)
+    { actions = ["MT(D, LCtrl, HRM)", "MT(N, RShift, HRM)", "MT(L, RCtrl, HRM)"], output = "WM(J, LCtrl)", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "MT(N, RShift, HRM)", "MT(L, RCtrl, HRM)"], output = "WM(J, LAlt)", layer = 0 },
+    { actions = ["MT(R, LShift, HRM)", "MT(N, RShift, HRM)", "MT(L, RCtrl, HRM)"], output = "WM(J, LShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "MT(N, RShift, HRM)", "MT(L, RCtrl, HRM)"], output = "WM(J, RAlt)", layer = 0 },
+    # Q (H+L)
+    { actions = ["MT(D, LCtrl, HRM)", "MT(H, RAlt, HRM)", "MT(L, RCtrl, HRM)"], output = "WM(Q, LCtrl)", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "MT(H, RAlt, HRM)", "MT(L, RCtrl, HRM)"], output = "WM(Q, LAlt)", layer = 0 },
+    { actions = ["MT(R, LShift, HRM)", "MT(H, RAlt, HRM)", "MT(L, RCtrl, HRM)"], output = "WM(Q, LShift)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "MT(H, RAlt, HRM)", "MT(L, RCtrl, HRM)"], output = "WM(Q, RShift)", layer = 0 },
+    # F (S+A)
+    { actions = ["MT(D, LCtrl, HRM)", "LT(3, S, HP)", "A"], output = "WM(F, LCtrl)", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "LT(3, S, HP)", "A"], output = "WM(F, LAlt)", layer = 0 },
+    { actions = ["MT(R, LShift, HRM)", "LT(3, S, HP)", "A"], output = "WM(F, LShift)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "LT(3, S, HP)", "A"], output = "WM(F, RShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "LT(3, S, HP)", "A"], output = "WM(F, RAlt)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "LT(3, S, HP)", "A"], output = "WM(F, RCtrl)", layer = 0 },
+    # B (S+E)
+    { actions = ["MT(D, LCtrl, HRM)", "LT(3, S, HP)", "E"], output = "WM(B, LCtrl)", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "LT(3, S, HP)", "E"], output = "WM(B, LAlt)", layer = 0 },
+    { actions = ["MT(R, LShift, HRM)", "LT(3, S, HP)", "E"], output = "WM(B, LShift)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "LT(3, S, HP)", "E"], output = "WM(B, RShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "LT(3, S, HP)", "E"], output = "WM(B, RAlt)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "LT(3, S, HP)", "E"], output = "WM(B, RCtrl)", layer = 0 },
+    # U (A+E)
+    { actions = ["MT(D, LCtrl, HRM)", "A", "E"], output = "WM(U, LCtrl)", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "A", "E"], output = "WM(U, LAlt)", layer = 0 },
+    { actions = ["MT(R, LShift, HRM)", "A", "E"], output = "WM(U, LShift)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "A", "E"], output = "WM(U, RShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "A", "E"], output = "WM(U, RAlt)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "A", "E"], output = "WM(U, RCtrl)", layer = 0 },
+    # Y (I+O)
+    { actions = ["MT(D, LCtrl, HRM)", "I", "O"], output = "WM(Y, LCtrl)", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "I", "O"], output = "WM(Y, LAlt)", layer = 0 },
+    { actions = ["MT(R, LShift, HRM)", "I", "O"], output = "WM(Y, LShift)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "I", "O"], output = "WM(Y, RShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "I", "O"], output = "WM(Y, RAlt)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "I", "O"], output = "WM(Y, RCtrl)", layer = 0 },
+    # W (I+T)
+    { actions = ["MT(D, LCtrl, HRM)", "I", "LT(3, T, HP)"], output = "WM(W, LCtrl)", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "I", "LT(3, T, HP)"], output = "WM(W, LAlt)", layer = 0 },
+    { actions = ["MT(R, LShift, HRM)", "I", "LT(3, T, HP)"], output = "WM(W, LShift)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "I", "LT(3, T, HP)"], output = "WM(W, RShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "I", "LT(3, T, HP)"], output = "WM(W, RAlt)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "I", "LT(3, T, HP)"], output = "WM(W, RCtrl)", layer = 0 },
+    # M (O+T)
+    { actions = ["MT(D, LCtrl, HRM)", "O", "LT(3, T, HP)"], output = "WM(M, LCtrl)", layer = 0 },
+    { actions = ["MT(C, LAlt, HRM)", "O", "LT(3, T, HP)"], output = "WM(M, LAlt)", layer = 0 },
+    { actions = ["MT(R, LShift, HRM)", "O", "LT(3, T, HP)"], output = "WM(M, LShift)", layer = 0 },
+    { actions = ["MT(N, RShift, HRM)", "O", "LT(3, T, HP)"], output = "WM(M, RShift)", layer = 0 },
+    { actions = ["MT(H, RAlt, HRM)", "O", "LT(3, T, HP)"], output = "WM(M, RAlt)", layer = 0 },
+    { actions = ["MT(L, RCtrl, HRM)", "O", "LT(3, T, HP)"], output = "WM(M, RCtrl)", layer = 0 },
+
+    # Fn/num — actions match expanded @hp_f* / @hp_7/8/9
+    { actions = ["MT(F2, LAlt, HP)", "MT(F1, LCtrl, HP)"], output = "F4", layer = 1 },
+    { actions = ["MT(F1, LCtrl, HP)", "MT(F3, LShift, HP)"], output = "F6", layer = 1 },
+    { actions = ["MT(F2, LAlt, HP)", "MT(F3, LShift, HP)"], output = "F5", layer = 1 },
+    { actions = ["MT(7, RShift, HP)", "MT(8, RAlt, HP)"], output = "5", layer = 1 },
+    { actions = ["MT(7, RShift, HP)", "MT(9, RCtrl, HP)"], output = "OSM(RShift | RAlt)", layer = 1 },
+    { actions = ["MT(8, RAlt, HP)", "MT(9, RCtrl, HP)"], output = "6", layer = 1 },
+    { actions = ["F10", "F11"], output = "F7", layer = 1 },
+    { actions = ["F10", "F12"], output = "F9", layer = 1 },
+    { actions = ["F11", "F12"], output = "F8", layer = 1 },
+    { actions = ["0", "1"], output = "3", layer = 1 },
+    { actions = ["1", "2"], output = "4", layer = 1 },
+
+    # Symbol — actions match expanded @hp_* / @under / @dollar / @amp / @dot_colon
+    { actions = ["MT(Backslash, LAlt, HP)", "MT(Grave, LCtrl, HP)"], output = "SHIFTED(Comma)", layer = 2 },
+    { actions = ["MT(Grave, LCtrl, HP)", "TD(0)"], output = "OSM(LShift | LCtrl)", layer = 2 },
+    { actions = ["MT(Backslash, LAlt, HP)", "TD(0)"], output = "SHIFTED(Dot)", layer = 2 },
+    { actions = ["MT(Minus, RShift, HP)", "MT(Slash, RAlt, HP)"], output = "SHIFTED(LeftBracket)", layer = 2 },
+    { actions = ["MT(Minus, RShift, HP)", "MT(Equal, RCtrl, HP)"], output = "OSM(RShift | RCtrl)", layer = 2 },
+    { actions = ["MT(Slash, RAlt, HP)", "MT(Equal, RCtrl, HP)"], output = "SHIFTED(RightBracket)", layer = 2 },
+    { actions = ["SHIFTED(3)", "SHIFTED(4)"], output = "LeftBracket", layer = 2 },
+    { actions = ["SHIFTED(4)", "SHIFTED(7)"], output = "RightBracket", layer = 2 },
+    { actions = ["Dot", "Comma"], output = "SHIFTED(9)", layer = 2 },
+    { actions = ["Comma", "Quote"], output = "SHIFTED(0)", layer = 2 },
+
+    # Gaming — TO(alpha); parse_key needs a layer number, not a name
+    { actions = ["Q", "E"], output = "F", layer = 5 },
+    { actions = ["A", "D"], output = "R", layer = 5 },
+    { actions = ["LShift", "Escape"], output = "TO(0)", layer = 5 },
+]
+
+[rmk]
+combo_max_num = 128
+combo_max_length = 4
+fork_max_num = 16
+morse_max_num = 8
+debounce_time = 30
