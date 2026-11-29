@@ -143,6 +143,10 @@ LShift       A            S            D             B             G            
                           Space        Tab           Backspace     Enter
 """
 
+[event]
+# One custom LayerChangeEvent subscriber (neopixel layer LED).
+layer_change.subs = 2
+
 [storage]
 clear_storage = true
 
