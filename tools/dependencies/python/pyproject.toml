@@ -6,6 +6,11 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "ezdxf>=1.4.1",
+    "keymap-drawer",
     "matplotlib>=3.10.1",
     "pillow>=11.2.1",
 ]
+
+[tool.uv.sources]
+# RMK parser (caksoylar/keymap-drawer#187); pin until upstream merges.
+keymap-drawer = { git = "https://github.com/willpuckett/keymap-drawer", rev = "80443ecc01110f344f7ef542d51d7fb648050f36" }

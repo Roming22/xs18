@@ -23,7 +23,7 @@ Open the repo in a Dev Container. On create it runs `tools/dependencies/install.
 
 **Option B — one-shot via `bin/build`**
 
-From the host, `bin/build` builds image `xs18-dev` and re-runs itself inside the container. First run also needs host tools installed in the image only; for ergogen/uv, open the Dev Container once or run `tools/dependencies/install.sh` inside a container shell.
+From the host, `bin/build` builds image `xs18-dev` (Rust + uv) and re-runs itself inside the container. For ergogen and Python project deps, open the Dev Container once or run `tools/dependencies/install.sh` inside a container shell.
 
 ```bash
 docker build -t xs18-dev -f .devcontainer/Dockerfile .
@@ -42,7 +42,7 @@ All commands go through `bin/build` (auto-wraps Docker if you're on the host):
 ./bin/build ergogen          # generate PCB/outlines + DXF PNGs
 ./bin/build kicad            # copy Ergogen .kicad_pcb into board/kicad/
 ./bin/build ergogen kicad    # both, in order
-./bin/build firmware         # release UF2 → firmware/rmk/xs18.uf2
+./bin/build firmware         # release UF2 → firmware/rmk/xs18.uf2 + images/keymap.svg
 ```
 
 ### Board workflow
@@ -56,7 +56,7 @@ All commands go through `bin/build` (auto-wraps Docker if you're on the host):
 
 1. Keymap / matrix: `firmware/rmk/keyboard.toml`.
 2. App code: `firmware/rmk/src/`.
-3. `./bin/build firmware` → `firmware/rmk/xs18.uf2`.
+3. `./bin/build firmware` → `firmware/rmk/xs18.uf2` and regenerates `images/keymap.svg` (via keymap-drawer + `firmware/rmk/info.json`).
 
 **Flash:** hold BOOT on the XIAO, plug USB, copy `xs18.uf2` onto the RP2040 mass-storage drive.
 

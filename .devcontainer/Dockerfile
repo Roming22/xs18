@@ -17,6 +17,7 @@ RUN dnf install -y \
     && rustup target add thumbv6m-none-eabi \
     && rustup component add llvm-tools \
     && cargo install flip-link cargo-binutils cargo-hex-to-uf2 \
+    && curl -LsSf https://astral.sh/uv/install.sh | sh \
     && dnf clean all
 
-ENV PATH=/root/.cargo/bin:$PATH:/workspace/bin
+ENV PATH=/root/.local/bin:/root/.cargo/bin:$PATH:/workspace/bin

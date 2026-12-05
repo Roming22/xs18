@@ -75,9 +75,9 @@ hp_f3 = "MT(F3, LShift, HP)"
 hp_7 = "MT(7, RShift, HP)"
 hp_8 = "MT(8, RAlt, HP)"
 hp_9 = "MT(9, RCtrl, HP)"
+hp_caps = "MT(CapsLock, LShift, HP)"
 hp_esc = "MT(Escape, LCtrl, HP)"
 hp_pgup = "MT(PageUp, LAlt, HP)"
-hp_pscr = "MT(PrintScreen, LShift, HP)"
 # Symbol morphs. @under/@pipe are TD workarounds (underscore / pipe).
 hp_grave = "MT(Grave, LCtrl, HP)"
 hp_bslh = "MT(Backslash, LAlt, HP)"
@@ -122,8 +122,8 @@ No           @hp_grave    @hp_bslh     @under        @hp_minus     @hp_slash    
 [[keymap.layer]]
 name = "system"
 keys = """
-No           @hp_esc      @hp_pgup     @hp_pscr      Backspace     Up           Delete       No
-No           Home         PageDown     End           Left          Down         Right        No
+No           @hp_esc      @hp_pgup     @hp_caps      Backspace     Up           Delete       No
+PrintScreen  Home         PageDown     End           Left          Down         Right        No
                           __           __            __            __
 """
 
@@ -202,7 +202,6 @@ forks = [
 timeout = "150ms"
 combos = [
     # Alpha — actions match expanded @hrm_* / @lt_* (LT names → layer numbers)
-    { actions = ["MT(R, LShift, HRM)", "MT(N, RShift, HRM)"], output = "CapsLock", layer = 0 },
     { actions = ["MT(C, LAlt, HRM)", "MT(D, LCtrl, HRM)"], output = "X", layer = 0 },
     { actions = ["MT(D, LCtrl, HRM)", "MT(R, LShift, HRM)"], output = "Z", layer = 0 },
     { actions = ["MT(C, LAlt, HRM)", "MT(R, LShift, HRM)"], output = "V", layer = 0 },

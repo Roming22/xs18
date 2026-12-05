@@ -53,6 +53,7 @@ init() {
         pwd
     )"
     FIRMWARE_DIR="$PROJECT_DIR/firmware/rmk"
+    PYTHON_DIR="$PROJECT_DIR/tools/dependencies/python"
 }
 
 h1() {
@@ -81,8 +82,17 @@ build_rmk() {
     echo "Wrote $uf2"
 }
 
+draw_keymap() {
+    h1 "Drawing keymap.svg"
+
+    cd "$PYTHON_DIR"
+    uv run python "$PROJECT_DIR/tools/draw_keymap.py"
+    cd - >/dev/null
+}
+
 action() {
     build_rmk
+    draw_keymap
 }
 
 main() {
